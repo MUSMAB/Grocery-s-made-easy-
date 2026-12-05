@@ -1,15 +1,13 @@
-"""Shared SQL Server connection helper."""
-
 import os
 import pyodbc
 
 
-def get_connection(database="db_labdullah", *, autocommit=False):
+def get_connection(database=None, *, autocommit=False):
 
     return pyodbc.connect(
         driver="ODBC Driver 18 for SQL Server",
-        server="cosc304.ok.ubc.ca",
-        database=database,
+        server=os.environ["DB_HOST"],
+        database=database or os.environ["DB_NAME"],
         uid=os.environ["DB_USER"],
         pwd=os.environ["DB_PASSWORD"],
         Encrypt="yes",
