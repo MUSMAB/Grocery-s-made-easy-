@@ -4,7 +4,7 @@
 import os
 from pathlib import Path
 
-from flask import Flask, send_file
+from flask import Flask, send_file, render_template
 
 from html_utils import html_page
 
@@ -58,10 +58,7 @@ app.secret_key = os.getenv(
 
 @app.get("/")
 def index():
-    return send_file(
-        Path(__file__).parent / "views" / "index.html"
-    )
-
+    return render_template("index.html")
 
 # ---------------------------------------------
 # LAB 8: SHIPMENT TEST MENU
@@ -179,7 +176,7 @@ register_examples(app)
 
 if __name__ == "__main__":
     app.run(
-        host="127.0.0.1",
+        host="0.0.0.0",
         port=5000,
         debug=False,
         use_reloader=False

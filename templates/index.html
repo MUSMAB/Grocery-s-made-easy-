@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mustafa's Food Cart | Everyday essentials</title>
+    <link rel="stylesheet" href="/static/css/homepage.css">
+</head>
+<body>
+    <div class="announcement-bar">GOOD FOOD. SIMPLE SHOPPING.</div>
+    <header class="header">
+        <div class="wrap navbar">
+            <a class="logo" href="/">mustafa's<span>food cart.</span></a>
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="/">Home</a>
+                <a href="/listprod">Shop</a>
+            </nav>
+            <form class="search" action="/listprod" method="get" role="search">
+                <input name="productName" type="search" placeholder="Search groceries..." aria-label="Search products">
+                <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg></button>
+            </form>
+            <nav class="nav-actions" aria-label="Account and cart">
+                {% if session.get("authenticatedUser") %}
+
+                <a href="/customer">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="8" r="3.5"/>
+                        <path d="M5 20v-2a7 7 0 0 1 14 0v2"/>
+                    </svg>
+                    Hi, {{ session.get("firstName") or session.get("authenticatedUser") }}
+                </a>
+            
+                <a href="/logout">Log out</a>
+            
+            {% else %}
+            
+                <a href="/login">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="8" r="3.5"/>
+                        <path d="M5 20v-2a7 7 0 0 1 14 0v2"/>
+                    </svg>
+                    Log in
+                </a>
+            
+            {% endif %}
+                <a href="/showcart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.5 11h10.7l2-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>Cart</a>
+            </nav>
+        </div>
+    </header>
+    <main class="wrap">
+        <section class="hero" aria-labelledby="hero-heading">
+            <div class="hero-copy">
+                <div class="eyebrow">Good food. Simple shopping.</div>
+                <h1 id="hero-heading">Everyday<br><em>essentials.</em></h1>
+                <p>Find the things you love, fill your basket, and make your next grocery shop a little easier.</p>
+                <a class="button" href="/listprod">Explore the shop <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="hero-art">
+                <!-- Respect reduced-motion preferences with a still image. -->
+                <picture>
+                    <source media="(prefers-reduced-motion: reduce)" srcset="/static/img/mustafa-still.png">
+                    <img src="/static/img/mustafa-walking.gif" alt="Illustrated Mustafa walking with a cart full of fresh groceries" width="460" height="237">
+                </picture>
+                <span class="art-label">Mustafa's food cart</span>
+            </div>
+        </section>
+        <section aria-labelledby="start-heading">
+            <div class="intro">
+                <div><div class="eyebrow">Everything in one place</div><h2 id="start-heading">Make yourself at home.</h2></div>
+                <a href="/listprod">Browse all products</a>
+            </div>
+            <div class="cards">
+                <a class="card" href="/listprod"><span class="number">01 / SHOP</span><div><h3>Find your favourites</h3><p>Explore the full grocery catalogue.</p></div><span class="arrow" aria-hidden="true">↗</span></a>
+                <a class="card" href="/showcart"><span class="number">02 / BASKET</span><div><h3>Your shopping basket</h3><p>Review your items before checkout.</p></div><span class="arrow" aria-hidden="true">↗</span></a>
+                {% if session.get("authenticatedUser") %}
+
+    <a class="card" href="/customer">
+        <span class="number">03 / ACCOUNT</span>
+        <div>
+            <h3>Welcome back, {{ session.get("firstName") or session.get("authenticatedUser") }}!</h3>
+            <p>Manage your customer account.</p>
+        </div>
+        <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+
+{% else %}
+
+    <a class="card" href="/login">
+        <span class="number">03 / ACCOUNT</span>
+        <div>
+            <h3>Welcome back</h3>
+            <p>Sign in to your customer account.</p>
+        </div>
+        <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+
+{% endif %}
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="wrap">
+            <span>Mustafa's Food Cart · Mustafa &amp; Lamia</span>
+            <nav class="footer-links" aria-label="Additional navigation">
+                <a href="/listorder">All orders</a><a href="/admin">Admin report</a><a href="/shipment-tests">Shipment tests</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>
