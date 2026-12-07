@@ -7,8 +7,98 @@
 <div class="metrics">
 {% for label,value,detail in [('Stock records',summary.records,'Product–warehouse pairs'),('Total units',summary.units,'Across displayed records'),('Low stock',summary.low,'1–10 units remaining'),('Out of stock',summary.empty,'No units remaining')] %}<div class="metric{% if loop.first %} revenue{% endif %}"><div class="metric-top">{{ label }}</div><strong>{{ value }}</strong><small>{{ detail }}</small></div>{% endfor %}
 </div>
-{% if message|default('') %}<p class="inventory-message" role="status">{{ message }}</p>{% endif %}
-<section class="panel"><div class="catalog-toolbar"><div><h2>Warehouse stock</h2><span class="table-count">{{ inventory|length }} records shown</span></div>
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="alert {{ category }}" role="status">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endwith %}
+<section class="panel">
+
+    <h2>Add warehouse stock</h2>
+
+    <p class="muted">
+        Assign a product to a warehouse.
+    </p>
+
+    <form method="POST"
+          action="{{ url_for('admin_inventory.add_inventory') }}">
+
+        {% if csrf_token is defined %}
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+        {% endif %}
+
+        <div class="fields">
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>Product</label>
+
+                    <select name="productId"
+                            class="field-control" required>
+
+                        <option value="">Choose product</option>
+
+                        {% for p in products %}
+                            <option value="{{ p.productId }}">
+                                {{ p.productName }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Warehouse</label>
+
+                    <select name="warehouseId"
+                            class="field-control" required>
+
+                        <option value="">Choose warehouse</option>
+
+                        {% for w in warehouses %}
+                            <option value="{{ w.warehouseId }}">
+                                {{ w.warehouseName }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Quantity</label>
+                    <input class="field-control"
+                           type="number"
+                           name="quantity"
+                           min="0"
+                           max="2147483647"
+                           step="1"
+                           required>
+                </div>
+
+                <div class="field">
+                    <label>Inventory price (CAD)</label>
+                    <input class="field-control"
+                           type="number"
+                           name="price"
+                           min="0"
+                           step="0.01"
+                           required>
+                </div>
+
+            </div>
+
+            <button class="admin-button" type="submit">
+                ＋ Add stock
+            </button>
+
+        </div>
+    </form>
+
+</section><section class="panel"><div class="catalog-toolbar"><div><h2>Warehouse stock</h2><span class="table-count">{{ inventory|length }} records shown</span></div>
 <form class="filter-form" method="get" action="{{ '#' if preview else '/admin/inventory' }}"><input class="field-control" type="search" name="q" value="{{ q|default('') }}" placeholder="Search groceries..." aria-label="Search groceries" {% if preview %}disabled{% endif %}><select name="warehouseId" class="field-control" aria-label="Warehouse" {% if preview %}disabled{% endif %}><option value="">All warehouses</option>{% for w in warehouses %}<option value="{{ w.warehouseId }}" {% if selected_warehouse|default('')|string == w.warehouseId|string %}selected{% endif %}>{{ w.warehouseName }}</option>{% endfor %}</select><button class="admin-button secondary" {% if preview %}disabled{% endif %}>Filter</button></form></div>
 <div class="table-wrap"><table class="inventory-table"><thead><tr><th>Product</th><th>Warehouse</th><th>Quantity</th><th>Status</th><th>Update quantity</th></tr></thead><tbody>
 {% for item in inventory %}<tr><td><strong>{{ item.productName }}</strong><small class="stock-id">#{{ item.productId }}</small></td><td>{{ item.warehouseName }}</td><td>{{ item.quantity }}</td><td>{% if item.quantity == 0 %}<span class="stock-status empty-stock">Out of stock</span>{% elif item.quantity <= 10 %}<span class="stock-status low-stock">Low stock</span>{% else %}<span class="stock-status healthy-stock">In stock</span>{% endif %}</td><td><form class="stock-form" method="post" action="{{ '#' if preview else '/admin/inventory/update' }}"><input type="hidden" name="productId" value="{{ item.productId }}"><input type="hidden" name="warehouseId" value="{{ item.warehouseId }}">{% if csrf_token is defined %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}<input class="field-control" type="number" name="quantity" min="0" max="2147483647" step="1" required value="{{ item.quantity }}" aria-label="Quantity for {{ item.productName }} at {{ item.warehouseName }}" {% if preview %}disabled{% endif %}><button class="admin-button" {% if preview %}disabled{% endif %}>Save</button></form></td></tr>{% else %}<tr><td colspan="5" class="empty">No inventory records found.</td></tr>{% endfor %}

@@ -20,7 +20,21 @@ def list_products():
         connection = get_connection()
         cursor = connection.cursor()
 
+        # 1. Retrieve search and filter inputs
+        q = request.args.get("q", "").strip()
+        selected_category = request.args.get("categoryId", "")
+
+        # 2. Retrieve categories for the dropdown
         cursor.execute("""
+            SELECT categoryId, categoryName
+            FROM category
+            ORDER BY categoryName
+        """)
+
+        categories = cursor.fetchall()
+
+        # 3. Base product query
+        sql = """
             SELECT
                 p.productId,
                 p.productName,
@@ -32,14 +46,41 @@ def list_products():
             FROM product p
             LEFT JOIN category c
                 ON p.categoryId = c.categoryId
-            ORDER BY p.productId
-        """)
+            WHERE 1 = 1
+        """
+
+        params = []
+
+        # 4. Search by product name
+        if q:
+            sql += " AND p.productName LIKE ?"
+            params.append(f"%{q}%")
+
+        # 5. Filter by category
+        if selected_category:
+
+            if selected_category not in [
+                str(c.categoryId) for c in categories
+            ]:
+                return "Invalid category.", 400
+
+            sql += " AND p.categoryId = ?"
+            params.append(int(selected_category))
+
+        # 6. Execute the final query
+        sql += " ORDER BY p.productId"
+
+        cursor.execute(sql, *params)
 
         products = cursor.fetchall()
 
+        # 7. Send everything to the HTML template
         return render_template(
             "admin/products.html",
             products=products,
+            categories=categories,
+            q=q,
+            selected_category=selected_category,
             active_page="products"
         )
 
@@ -53,7 +94,6 @@ def list_products():
     finally:
         if connection is not None:
             connection.close()
-
 @bp.route("/admin/products/add", methods=["GET", "POST"])
 @admin_required
 def add_product():

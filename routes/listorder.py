@@ -2,7 +2,7 @@
 """COSC 304 Lab 7: List all customer orders."""
 
 from flask import Blueprint, current_app
-
+from auth import admin_required
 from db import get_connection
 from html_utils import escape_html, format_currency, html_page
 
@@ -12,6 +12,7 @@ bp = Blueprint("listorder", __name__)
 
 
 @bp.get("/listorder")
+@admin_required
 def list_orders():
 
     connection = None

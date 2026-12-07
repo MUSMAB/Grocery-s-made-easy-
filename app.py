@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 
 from flask import Flask, send_file, render_template
-
+from auth import admin_required
 from html_utils import html_page
 
 # ---------------------------------------------
@@ -33,6 +33,7 @@ from routes.validate_login import bp as validate_login_bp
 from routes.logout import bp as logout_bp
 from routes.admin import bp as admin_bp
 from routes.admin_products import bp as admin_products_bp
+from routes.admin_inventory import bp as admin_inventory_bp
 from routes.customer import bp as customer_bp
 from routes.ship import bp as ship_bp
 
@@ -66,65 +67,49 @@ def index():
 # ---------------------------------------------
 
 @app.get("/shipment-tests")
+@admin_required
 def shipment_tests():
 
     html = """
     <h1>Shipment Testing</h1>
 
+    <p>Process shipments using Warehouse 1.</p>
+
     <p>
-        Test the Lab 8 shipment functionality
-        using Warehouse 1.
+        Successful shipments permanently reduce inventory.
+        Only process orders intended for testing.
     </p>
 
-    <h2>Test 1: Successful Shipment</h2>
+    <form method="POST" action="/ship">
+
+        <label for="orderId">Order ID:</label>
+
+        <input type="number"
+               id="orderId"
+               name="orderId"
+               min="1"
+               required>
+
+        <button type="submit">
+            Process Shipment
+        </button>
+
+    </form>
 
     <p>
-        Process Order ID 1.
-        This shipment should succeed if Warehouse 1
-        has sufficient inventory.
-    </p>
-
-    <p>
-        <strong>Important:</strong>
-        Successful shipments reduce inventory.
-        Do not repeatedly process the same order.
-    </p>
-
-    <p>
-        <a class="button" href="/ship?orderId=1">
-            Process Order 1
-        </a>
-    </p>
-
-    <h2>Test 2: Insufficient Inventory</h2>
-
-    <p>
-        Process Order ID 3.
-        With the original lab data, this shipment
-        should fail due to insufficient inventory.
+        <a href="/admin/inventory">View Inventory</a>
     </p>
 
     <p>
-        All inventory updates and the shipment record
-        must be rolled back when a product cannot
-        be shipped.
+        <a href="/listorder">View Orders</a>
     </p>
 
     <p>
-        <a class="button secondary" href="/ship?orderId=3">
-            Process Order 3
-        </a>
-    </p>
-
-    <p>
-        <a href="/">Back to Main Page</a>
+        <a href="/admin">Back to Dashboard</a>
     </p>
     """
 
-    return html_page(
-        "Shipment Tests",
-        html
-    )
+    return html_page("Shipment Tests", html)
 
 
 # ---------------------------------------------
@@ -157,6 +142,7 @@ app.register_blueprint(validate_login_bp)
 app.register_blueprint(logout_bp)
 app.register_blueprint(admin_bp)
 app.register_blueprint(admin_products_bp)
+app.register_blueprint(admin_inventory_bp)
 # Customer information (5 marks)
 app.register_blueprint(customer_bp)
 
