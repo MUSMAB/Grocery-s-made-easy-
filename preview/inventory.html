@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory | Mustafa's Food Cart</title>
+  <link rel="stylesheet" href="../static/css/admin.css">
+  <link rel="stylesheet" href="../static/css/products-admin.css"><link rel="stylesheet" href="../static/css/inventory.css">
+</head>
+<body>
+<div class="admin-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#">mustafa's<span>food cart.</span></a>
+    <div class="workspace"><span class="workspace-icon">M</span><div><strong>Store workspace</strong><small>Administration</small></div></div>
+    <nav aria-label="Admin navigation">
+      <p class="nav-label">WORKSPACE</p>
+      <a class="nav-item" href="dashboard.html"><span aria-hidden="true">▦</span> Overview</a>
+      <a class="nav-item" href="products.html"><span aria-hidden="true">□</span> Products</a>
+      <a class="nav-item active" href="inventory.html" aria-current="page"><span aria-hidden="true">▤</span> Inventory</a>
+      <span class="nav-item unavailable" aria-disabled="true"><span aria-hidden="true">≡</span> Orders <small>Soon</small></span>
+    </nav>
+    <div class="sidebar-bottom"><p class="nav-label">STOREFRONT</p><a class="nav-item" href="#">← Back to shop</a><a class="nav-item" href="#">↪ Log out</a><div class="sidebar-note">Good food.<br><em>Good business.</em></div></div>
+  </aside>
+  <main class="content" id="main-content">
+    <header class="topline"><span>Workspace <span class="crumb">/</span> Inventory</span><span class="top-label">MUSTAFA'S / ADMIN</span></header>
+    <div class="preview-note">Design preview · Fictional sample data · No database connection</div>
+    
+<div class="heading"><div><p class="eyebrow">BEHIND THE SHELVES / 02</p><h1>Stock <span>room.</span></h1><p>Manage inventory across your grocery warehouses.</p></div><span class="period">Warehouse inventory</span></div>
+<div class="metrics">
+<div class="metric revenue"><div class="metric-top">Stock records</div><strong>6</strong><small>Product–warehouse pairs</small></div><div class="metric"><div class="metric-top">Total units</div><strong>101</strong><small>Across displayed records</small></div><div class="metric"><div class="metric-top">Low stock</div><strong>2</strong><small>1–10 units remaining</small></div><div class="metric"><div class="metric-top">Out of stock</div><strong>1</strong><small>No units remaining</small></div>
+</div>
+
+<section class="panel"><div class="catalog-toolbar"><div><h2>Warehouse stock</h2><span class="table-count">6 records shown</span></div>
+<form class="filter-form" method="get" action="#"><input class="field-control" type="search" name="q" value="" placeholder="Search groceries..." aria-label="Search groceries" disabled><select name="warehouseId" class="field-control" aria-label="Warehouse" disabled><option value="">All warehouses</option><option value="1" >Main warehouse</option><option value="2" >West warehouse</option></select><button class="admin-button secondary" disabled>Filter</button></form></div>
+<div class="table-wrap"><table class="inventory-table"><thead><tr><th>Product</th><th>Warehouse</th><th>Quantity</th><th>Status</th><th>Update quantity</th></tr></thead><tbody>
+<tr><td><strong>Fresh strawberries</strong><small class="stock-id">#1</small></td><td>Main warehouse</td><td>42</td><td><span class="stock-status healthy-stock">In stock</span></td><td><form class="stock-form" method="post" action="#"><input type="hidden" name="productId" value="1"><input type="hidden" name="warehouseId" value="1"><input class="field-control" type="number" name="quantity" min="0" max="2147483647" step="1" required value="42" aria-label="Quantity for Fresh strawberries at Main warehouse" disabled><button class="admin-button" disabled>Save</button></form></td></tr><tr><td><strong>Fresh strawberries</strong><small class="stock-id">#1</small></td><td>West warehouse</td><td>7</td><td><span class="stock-status low-stock">Low stock</span></td><td><form class="stock-form" method="post" action="#"><input type="hidden" name="productId" value="1"><input type="hidden" name="warehouseId" value="2"><input class="field-control" type="number" name="quantity" min="0" max="2147483647" step="1" required value="7" aria-label="Quantity for Fresh strawberries at West warehouse" disabled><button class="admin-button" disabled>Save</button></form></td></tr><tr><td><strong>Sourdough bread</strong><small class="stock-id">#2</small></td><td>Main warehouse</td><td>18</td><td><span class="stock-status healthy-stock">In stock</span></td><td><form class="stock-form" method="post" action="#"><input type="hidden" name="productId" value="2"><input type="hidden" name="warehouseId" value="1"><input class="field-control" type="number" name="quantity" min="0" max="2147483647" step="1" required value="18" aria-label="Quantity for Sourdough bread at Main warehouse" disabled><button class="admin-button" disabled>Save</button></form></td></tr><tr><td><strong>Avocados</strong><small class="stock-id">#3</small></td><td>Main warehouse</td><td>0</td><td><span class="stock-status empty-stock">Out of stock</span></td><td><form class="stock-form" method="post" action="#"><input type="hidden" name="productId" value="3"><input type="hidden" name="warehouseId" value="1"><input class="field-control" type="number" name="quantity" min="0" max="2147483647" step="1" required value="0" aria-label="Quantity for Avocados at Main warehouse" disabled><button class="admin-button" disabled>Save</button></form></td></tr><tr><td><strong>Baby spinach</strong><small class="stock-id">#4</small></td><td>West warehouse</td><td>9</td><td><span class="stock-status low-stock">Low stock</span></td><td><form class="stock-form" method="post" action="#"><input type="hidden" name="productId" value="4"><input type="hidden" name="warehouseId" value="2"><input class="field-control" type="number" name="quantity" min="0" max="2147483647" step="1" required value="9" aria-label="Quantity for Baby spinach at West warehouse" disabled><button class="admin-button" disabled>Save</button></form></td></tr><tr><td><strong>Greek yogurt</strong><small class="stock-id">#5</small></td><td>West warehouse</td><td>25</td><td><span class="stock-status healthy-stock">In stock</span></td><td><form class="stock-form" method="post" action="#"><input type="hidden" name="productId" value="5"><input type="hidden" name="warehouseId" value="2"><input class="field-control" type="number" name="quantity" min="0" max="2147483647" step="1" required value="25" aria-label="Quantity for Greek yogurt at West warehouse" disabled><button class="admin-button" disabled>Save</button></form></td></tr>
+</tbody></table></div><p class="panel-note">Low stock threshold: 10 units. Each quantity belongs to a specific product and warehouse. Controls are disabled in this offline preview.</p></section>
+
+    <footer class="admin-footer">Mustafa's Food Cart <span>Store administration</span></footer>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products | Mustafa's Food Cart</title>
+  <link rel="stylesheet" href="../static/css/admin.css">
+  <link rel="stylesheet" href="../static/css/products-admin.css">
+</head>
+<body>
+<div class="admin-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#">mustafa's<span>food cart.</span></a>
+    <div class="workspace"><span class="workspace-icon">M</span><div><strong>Store workspace</strong><small>Administration</small></div></div>
+    <nav aria-label="Admin navigation">
+      <p class="nav-label">WORKSPACE</p>
+      <a class="nav-item" href="dashboard.html"><span aria-hidden="true">▦</span> Overview</a>
+      <a class="nav-item active" href="products.html" aria-current="page"><span aria-hidden="true">□</span> Products</a>
+      <span class="nav-item unavailable" aria-disabled="true"><span aria-hidden="true">▤</span> Inventory <small>Soon</small></span>
+      <span class="nav-item unavailable" aria-disabled="true"><span aria-hidden="true">≡</span> Orders <small>Soon</small></span>
+    </nav>
+    <div class="sidebar-bottom"><p class="nav-label">STOREFRONT</p><a class="nav-item" href="#">← Back to shop</a><a class="nav-item" href="#">↪ Log out</a><div class="sidebar-note">Good food.<br><em>Good business.</em></div></div>
+  </aside>
+  <main class="content" id="main-content">
+    <header class="topline"><span>Workspace <span class="crumb">/</span> Products</span><span class="top-label">MUSTAFA'S / ADMIN</span></header>
+    <div class="preview-note">Design preview · Fictional sample data · No database connection</div>
+    
+<div class="heading"><div><p class="eyebrow">THE GOOD STUFF / 01</p><h1>Product <span>catalogue.</span></h1><p>Manage the groceries on your store shelves.</p></div><a class="admin-button" href="product-add.html">＋ Add product</a></div>
+<section class="panel"><div class="catalog-toolbar"><div><h2>All products</h2><span class="table-count">6 products shown</span></div><form class="filter-form" method="get" action="products.html"><input class="field-control" type="search" name="q" value="" placeholder="Search products..." aria-label="Search products" disabled><select class="field-control" name="categoryId" aria-label="Filter by category" disabled><option value="">All categories</option><option value="1" >Fruit</option><option value="2" >Bakery</option><option value="3" >Vegetables</option><option value="4" >Dairy</option><option value="5" >Pantry</option><option value="6" >Drinks</option></select><button class="admin-button secondary" disabled>Filter</button></form></div>
+<div class="table-wrap"><table class="product-table"><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Actions</th></tr></thead><tbody>
+<tr><td><div class="product-cell"><div class="product-thumb">F</div><div><strong>Fresh strawberries</strong><small>ID #1</small></div></div></td><td><span class="category-chip">Fruit</span></td><td>$4.99</td><td><div class="row-actions"><a class="admin-button secondary" href="product-edit.html">Edit</a><form method="post" action="#" onsubmit="return confirm('Delete this product?');"><button class="admin-button danger" type="submit" disabled>Delete</button></form></div></td></tr><tr><td><div class="product-cell"><div class="product-thumb">S</div><div><strong>Sourdough bread</strong><small>ID #2</small></div></div></td><td><span class="category-chip">Bakery</span></td><td>$6.49</td><td><div class="row-actions"><a class="admin-button secondary" href="product-edit.html">Edit</a><form method="post" action="#" onsubmit="return confirm('Delete this product?');"><button class="admin-button danger" type="submit" disabled>Delete</button></form></div></td></tr><tr><td><div class="product-cell"><div class="product-thumb">A</div><div><strong>Avocados</strong><small>ID #3</small></div></div></td><td><span class="category-chip">Fruit</span></td><td>$2.49</td><td><div class="row-actions"><a class="admin-button secondary" href="product-edit.html">Edit</a><form method="post" action="#" onsubmit="return confirm('Delete this product?');"><button class="admin-button danger" type="submit" disabled>Delete</button></form></div></td></tr><tr><td><div class="product-cell"><div class="product-thumb">B</div><div><strong>Baby spinach</strong><small>ID #4</small></div></div></td><td><span class="category-chip">Vegetables</span></td><td>$3.79</td><td><div class="row-actions"><a class="admin-button secondary" href="product-edit.html">Edit</a><form method="post" action="#" onsubmit="return confirm('Delete this product?');"><button class="admin-button danger" type="submit" disabled>Delete</button></form></div></td></tr><tr><td><div class="product-cell"><div class="product-thumb">G</div><div><strong>Greek yogurt</strong><small>ID #5</small></div></div></td><td><span class="category-chip">Dairy</span></td><td>$5.99</td><td><div class="row-actions"><a class="admin-button secondary" href="product-edit.html">Edit</a><form method="post" action="#" onsubmit="return confirm('Delete this product?');"><button class="admin-button danger" type="submit" disabled>Delete</button></form></div></td></tr><tr><td><div class="product-cell"><div class="product-thumb">O</div><div><strong>Olive oil</strong><small>ID #6</small></div></div></td><td><span class="category-chip">Pantry</span></td><td>$12.99</td><td><div class="row-actions"><a class="admin-button secondary" href="product-edit.html">Edit</a><form method="post" action="#" onsubmit="return confirm('Delete this product?');"><button class="admin-button danger" type="submit" disabled>Delete</button></form></div></td></tr>
+</tbody></table></div><p class="panel-note">Products used in existing orders must not be deleted without handling database relationships safely. Search and delete are disabled in this offline preview; Edit shows a sample form.</p></section>
+
+    <footer class="admin-footer">Mustafa's Food Cart <span>Store administration</span></footer>
+  </main>
+</div>
+</body>
+</html>

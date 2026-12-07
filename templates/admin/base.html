@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Admin studio{% endblock %} | Mustafa's Food Cart</title>
+  <link rel="stylesheet" href="{{ '../static/css/admin.css' if preview|default(false) else '/static/css/admin.css' }}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+<div class="admin-shell">
+  <aside class="sidebar">
+    <a class="brand" href="{{ '#' if preview|default(false) else '/' }}">mustafa's<span>food cart.</span></a>
+    <div class="workspace"><span class="workspace-icon">M</span><div><strong>Store workspace</strong><small>Administration</small></div></div>
+    <nav aria-label="Admin navigation">
+      <p class="nav-label">WORKSPACE</p>
+      <a class="nav-item{% if active_page|default('overview') == 'overview' %} active{% endif %}" href="{{ 'dashboard.html' if preview|default(false) else '/admin' }}"{% if active_page|default('overview') == 'overview' %} aria-current="page"{% endif %}><span aria-hidden="true">▦</span> Overview</a>
+      {% if preview|default(false) or products_enabled|default(false) %}<a class="nav-item{% if active_page|default('overview') == 'products' %} active{% endif %}" href="{{ 'products.html' if preview|default(false) else '/admin/products' }}"{% if active_page|default('overview') == 'products' %} aria-current="page"{% endif %}><span aria-hidden="true">□</span> Products</a>{% else %}<span class="nav-item unavailable" aria-disabled="true"><span aria-hidden="true">□</span> Products <small>Soon</small></span>{% endif %}
+      {% if preview|default(false) or inventory_enabled|default(false) %}<a class="nav-item{% if active_page == 'inventory' %} active{% endif %}" href="{{ 'inventory.html' if preview|default(false) else '/admin/inventory' }}"{% if active_page == 'inventory' %} aria-current="page"{% endif %}><span aria-hidden="true">▤</span> Inventory</a>{% else %}<span class="nav-item unavailable" aria-disabled="true"><span aria-hidden="true">▤</span> Inventory <small>Soon</small></span>{% endif %}
+      <span class="nav-item unavailable" aria-disabled="true"><span aria-hidden="true">≡</span> Orders <small>Soon</small></span>
+    </nav>
+    <div class="sidebar-bottom"><p class="nav-label">STOREFRONT</p><a class="nav-item" href="{{ '#' if preview|default(false) else '/' }}">← Back to shop</a><a class="nav-item" href="{{ '#' if preview|default(false) else '/logout' }}">↪ Log out</a><div class="sidebar-note">Good food.<br><em>Good business.</em></div></div>
+  </aside>
+  <main class="content" id="main-content">
+    <header class="topline"><span>Workspace <span class="crumb">/</span> {% block breadcrumb %}Overview{% endblock %}</span><span class="top-label">MUSTAFA'S / ADMIN</span></header>
+    {% if preview|default(false) %}<div class="preview-note">Design preview · Fictional sample data · No database connection</div>{% endif %}
+    {% block content %}{% endblock %}
+    <footer class="admin-footer">Mustafa's Food Cart <span>Store administration</span></footer>
+  </main>
+</div>
+</body>
+</html>
