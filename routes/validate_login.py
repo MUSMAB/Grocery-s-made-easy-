@@ -28,6 +28,7 @@ def validate_login():
     session.pop("customerId", None)
     session.pop("firstName", None)
     session.pop("lastName", None)
+    session.pop("isAdmin", None)
 
     if username and password:
 
@@ -36,10 +37,10 @@ def validate_login():
             cursor = connection.cursor()
 
             cursor.execute("""
-                SELECT customerId, firstName, lastName
+             SELECT customerId, firstName, lastName, isAdmin
                 FROM customer
                 WHERE userid = ?
-                  AND password = ?
+                AND password = ?
             """, username, password)
 
             user = cursor.fetchone()
@@ -66,8 +67,9 @@ def validate_login():
         session["customerId"] = user[0]
         session["firstName"] = user[1]
         session["lastName"] = user[2]
-
+        session["isAdmin"] = bool(user[3])
         session.pop("loginMessage", None)
+       
 
         return redirect(url_for("index"))
 

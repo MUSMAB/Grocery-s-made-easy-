@@ -14,5 +14,5 @@ def log_out():
 
     session.pop("logged_in_user", None)
     session.pop("login_userid", None)
-
+    session.pop("isAdmin", None)
     return redirect(url_for("index"))

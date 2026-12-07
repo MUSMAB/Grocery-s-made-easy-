@@ -32,6 +32,7 @@ from routes.login import bp as login_bp
 from routes.validate_login import bp as validate_login_bp
 from routes.logout import bp as logout_bp
 from routes.admin import bp as admin_bp
+from routes.admin_products import bp as admin_products_bp
 from routes.customer import bp as customer_bp
 from routes.ship import bp as ship_bp
 
@@ -155,7 +156,7 @@ app.register_blueprint(login_bp)
 app.register_blueprint(validate_login_bp)
 app.register_blueprint(logout_bp)
 app.register_blueprint(admin_bp)
-
+app.register_blueprint(admin_products_bp)
 # Customer information (5 marks)
 app.register_blueprint(customer_bp)
 
