@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sales overview | Mustafa's Food Cart</title>
+  <link rel="stylesheet" href="../static/css/admin.css">
+</head>
+<body>
+<div class="admin-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#">mustafa's<span>food cart.</span></a>
+    <div class="workspace"><span class="workspace-icon">M</span><div><strong>Store workspace</strong><small>Administration</small></div></div>
+    <nav aria-label="Admin navigation">
+      <p class="nav-label">WORKSPACE</p>
+      <a class="nav-item active" href="#" aria-current="page"><span aria-hidden="true">▦</span> Overview</a>
+      <a class="nav-item" href="products.html"><span aria-hidden="true">□</span> Products</a>
+      <span class="nav-item unavailable" aria-disabled="true"><span aria-hidden="true">▤</span> Inventory <small>Soon</small></span>
+      <span class="nav-item unavailable" aria-disabled="true"><span aria-hidden="true">≡</span> Orders <small>Soon</small></span>
+    </nav>
+    <div class="sidebar-bottom"><p class="nav-label">STOREFRONT</p><a class="nav-item" href="#">← Back to shop</a><a class="nav-item" href="#">↪ Log out</a><div class="sidebar-note">Good food.<br><em>Good business.</em></div></div>
+  </aside>
+  <main class="content" id="main-content">
+    <header class="topline"><span>Workspace <span class="crumb">/</span> Overview</span><span class="top-label">MUSTAFA'S / ADMIN</span></header>
+    <div class="preview-note">Design preview · Fictional sample data · No database connection</div>
+    
+<section class="heading"><div><p class="eyebrow">THE BUSINESS SIDE OF GOOD FOOD</p><h1>Sales overview<span>.</span></h1><p>Keep an eye on your store's performance, all in one place.</p></div><span class="period">All recorded orders</span></section>
+
+<div class="metrics">
+  <article class="metric revenue"><div class="metric-top"><span>Total revenue</span><span class="metric-icon" aria-hidden="true">$</span></div><strong>$2,100.00</strong><small>Across all recorded orders</small></article>
+  <article class="metric"><div class="metric-top"><span>Total orders</span><span class="metric-icon" aria-hidden="true">↗</span></div><strong>35</strong><small>Orders recorded</small></article>
+  <article class="metric"><div class="metric-top"><span>Average order value</span><span class="metric-icon" aria-hidden="true">≈</span></div><strong>$60.00</strong><small>Revenue per order</small></article>
+  <article class="metric"><div class="metric-top"><span>Purchasing customers</span><span class="metric-icon" aria-hidden="true">◎</span></div><strong>24</strong><small>Unique customers with orders</small></article>
+</div>
+<div class="panels">
+  <section class="panel sales"><p class="eyebrow">01 / REVENUE</p><h2>Daily sales</h2><p class="muted">Revenue by recorded order date.</p>
+    
+    
+      <div class="bar-row"><div class="bar-label"><span>Dec 01, 2026</span><strong>$240.00</strong></div><div class="track" aria-hidden="true"><div class="bar" style="width: 38.70967741935484%"></div></div></div>
+    
+      <div class="bar-row"><div class="bar-label"><span>Dec 02, 2026</span><strong>$435.00</strong></div><div class="track" aria-hidden="true"><div class="bar" style="width: 70.16129032258065%"></div></div></div>
+    
+      <div class="bar-row"><div class="bar-label"><span>Dec 03, 2026</span><strong>$310.00</strong></div><div class="track" aria-hidden="true"><div class="bar" style="width: 50.0%"></div></div></div>
+    
+      <div class="bar-row"><div class="bar-label"><span>Dec 04, 2026</span><strong>$620.00</strong></div><div class="track" aria-hidden="true"><div class="bar" style="width: 100%"></div></div></div>
+    
+      <div class="bar-row"><div class="bar-label"><span>Dec 05, 2026</span><strong>$495.00</strong></div><div class="track" aria-hidden="true"><div class="bar" style="width: 79.83870967741935%"></div></div></div>
+    
+  </section>
+  <section class="panel best"><p class="eyebrow">02 / PRODUCTS</p><h2>Best sellers</h2><p class="muted">Top five products by units sold.</p>
+    
+    <div class="bar-row"><div class="bar-label"><span><span class="rank">01</span>Fresh strawberries</span><strong>42 units</strong></div><div class="track" aria-hidden="true"><div class="bar olive" style="width: 100%"></div></div></div>
+    <div class="bar-row"><div class="bar-label"><span><span class="rank">02</span>Sourdough bread</span><strong>34 units</strong></div><div class="track" aria-hidden="true"><div class="bar olive" style="width: 80.95238095238095%"></div></div></div>
+    <div class="bar-row"><div class="bar-label"><span><span class="rank">03</span>Avocados</span><strong>29 units</strong></div><div class="track" aria-hidden="true"><div class="bar olive" style="width: 69.04761904761905%"></div></div></div>
+    <div class="bar-row"><div class="bar-label"><span><span class="rank">04</span>Greek yogurt</span><strong>21 units</strong></div><div class="track" aria-hidden="true"><div class="bar olive" style="width: 50.0%"></div></div></div>
+    <div class="bar-row"><div class="bar-label"><span><span class="rank">05</span>Orange juice</span><strong>17 units</strong></div><div class="track" aria-hidden="true"><div class="bar olive" style="width: 40.476190476190474%"></div></div></div>
+    
+  </section>
+</div>
+<section class="panel report"><div class="report-heading"><div><p class="eyebrow">03 / SALES RECORDS</p><h2>Daily sales report</h2><p class="muted">The underlying totals used in the daily sales chart.</p></div><span class="period">5 recorded dates</span></div><div class="table-wrap"><table><thead><tr><th scope="col">Order date</th><th scope="col">Total revenue</th></tr></thead><tbody><tr><td>Dec 01, 2026</td><td>$240.00</td></tr><tr><td>Dec 02, 2026</td><td>$435.00</td></tr><tr><td>Dec 03, 2026</td><td>$310.00</td></tr><tr><td>Dec 04, 2026</td><td>$620.00</td></tr><tr><td>Dec 05, 2026</td><td>$495.00</td></tr></tbody></table></div></section>
+
+    <footer class="admin-footer">Mustafa's Food Cart <span>Store administration</span></footer>
+  </main>
+</div>
+</body>
+</html>

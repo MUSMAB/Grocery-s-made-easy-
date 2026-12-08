@@ -6,7 +6,7 @@ from flask import (
     request,
     current_app
 )
-
+from auth import admin_required
 from db import get_connection
 from html_utils import escape_html, html_page
 
@@ -19,11 +19,12 @@ class ShipmentError(Exception):
     """An error that prevents the entire shipment."""
 
 
-@bp.get("/ship")
+@bp.post("/ship")
+@admin_required
 def ship_order():
 
     # STEP 1: Validate the order ID
-    raw_order_id = request.args.get("orderId", "")
+    raw_order_id = request.form.get("orderId", "")
 
     try:
         order_id = int(raw_order_id)
@@ -52,12 +53,23 @@ def ship_order():
         # STEP 3: Check whether the order exists
         cursor.execute("""
             SELECT orderId
-            FROM ordersummary
+            FROM ordersummary WITH (UPDLOCK, HOLDLOCK)
             WHERE orderId = ?
         """, order_id)
 
         if cursor.fetchone() is None:
             raise ShipmentError("Order not found.")
+        # Prevent shipping the same order twice
+        cursor.execute("""
+            SELECT COUNT(*)
+            FROM shipment
+            WHERE shipmentDesc = ?
+        """, f"Shipment for order {order_id}")
+
+        if cursor.fetchone()[0] > 0:
+            raise ShipmentError(
+                "This order has already been shipped."
+            )
 
         # STEP 4: Retrieve all products in the order
         cursor.execute("""

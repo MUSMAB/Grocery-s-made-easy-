@@ -1,0 +1,140 @@
+/* Shared storefront content */
+
+body {
+    background: #f8f6ef;
+    color: #254b36;
+    font-family: Arial, sans-serif;
+}
+
+.store-content {
+    min-height: 70vh;
+    padding-top: 45px;
+    padding-bottom: 60px;
+    overflow-x: auto;
+}
+
+.store-content h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: normal;
+    letter-spacing: -1.5px;
+    margin: 0 0 24px;
+    color: #254b36;
+}
+
+.store-content h2 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 26px;
+    margin: 24px 0 15px;
+}
+
+.store-content p {
+    line-height: 1.7;
+}
+
+.store-content a {
+    color: #254b36;
+}
+
+.store-content hr {
+    border: none;
+    border-top: 1px solid #d9ddce;
+    margin: 30px 0;
+}
+
+/* Tables */
+
+.store-content table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fffdf7;
+    margin: 24px 0;
+    border: 1px solid #d9ddce;
+}
+
+.store-content th,
+.store-content td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #d9ddce;
+}
+
+.store-content th {
+    background: #e8eddf;
+    font-size: 13px;
+    color: #254b36;
+}
+
+.store-content tbody tr:hover {
+    background: #f1f3e9;
+}
+
+/* Forms */
+
+.store-content input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
+.store-content select,
+.store-content textarea {
+    padding: 11px 14px;
+    border: 1px solid #cbd2c2;
+    border-radius: 5px;
+    background: #fffdf7;
+    color: #254b36;
+    font: inherit;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.store-content label {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* Buttons */
+
+.store-content button,
+.store-content input[type="submit"],
+.store-content .button {
+    display: inline-block;
+    background: #254b36;
+    color: #ffffff;
+    border: 1px solid #254b36;
+    padding: 11px 18px;
+    border-radius: 5px;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.store-content button:hover,
+.store-content input[type="submit"]:hover,
+.store-content .button:hover {
+    background: #376b4e;
+}
+
+.store-content .button.secondary {
+    background: transparent;
+    color: #254b36;
+}
+
+/* Product images */
+
+.store-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+    .store-content {
+        padding-top: 25px;
+        padding-bottom: 30px;
+    }
+
+    .store-content th,
+    .store-content td {
+        padding: 10px;
+    }
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in | Mustafa's Food Cart</title>
+    <link rel="stylesheet" href="/static/css/login.css">
+</head>
+<body>
+    <div class="announcement">GOOD FOOD. SIMPLE SHOPPING.</div>
+    <header class="header">
+        <div class="wrap navbar">
+            <a class="logo" href="/">mustafa's<span>food cart.</span></a>
+            <nav aria-label="Main navigation">
+                <a href="/">Home</a>
+                <a href="/listprod">Shop</a>
+                <a href="/showcart" class="cart-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.5 11h10.7l2-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>Cart</a>
+            </nav>
+        </div>
+    </header>
+    <main class="wrap main-content">
+        <a class="back-link" href="/">← Back to home</a>
+        <section class="login-layout" aria-labelledby="login-title">
+            <aside class="art-panel">
+                <div class="art-copy">
+                    <p class="eyebrow">A little good in every day</p>
+                    <h2>Good food.<br><em>Good days.</em></h2>
+                </div>
+                <img src="/static/img/login-mustafa.webp" alt="Illustration of Mustafa pulling a cart filled with fresh groceries" width="800" height="1000">
+                <p class="art-caption">Your everyday essentials, all in one place.</p>
+            </aside>
+            <div class="form-panel">
+                <div class="form-inner">
+                    <p class="eyebrow">Make yourself at home</p>
+                    <h1 id="login-title">Welcome back.</h1>
+                    <p class="subtitle">Sign in to your account and fill your basket with the good stuff.</p>
+                    <!-- Your Flask route can supply the message variable after a failed login. -->
+                    {% if message %}
+                    <div class="notice" role="alert">{{ message }}</div>
+                    {% endif %}
+                    <!-- The existing backend expects these exact field names. -->
+                    <form action="/validateLogin" method="post" class="login-form">
+                        <div class="field">
+                            <label for="username">User ID</label>
+                            <input type="text" id="username" name="username" maxlength="20" autocomplete="username" placeholder="Enter your user ID" required>
+                        </div>
+                        <div class="field">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" maxlength="30" autocomplete="current-password" placeholder="Enter your password" required>
+                        </div>
+                        <button type="submit" class="submit-button">Sign in <span aria-hidden="true">↗</span></button>
+                    </form>
+                    <p class="shop-note">Just browsing? <a href="/listprod">Explore the shop</a></p>
+                    <!-- Add a registration link here when your partner's registration route is ready. -->
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer"><div class="wrap"><span>Mustafa's Food Cart</span><span>Good food. Simple shopping.</span></div></footer>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 import re
 from pathlib import Path
-
+from auth import admin_required
 from flask import Blueprint, current_app, request
 from db import get_connection
 from html_utils import html_page
@@ -43,6 +43,7 @@ def render_status(message="", counts=None):
 
 
 @bp.get("/loaddata")
+@admin_required
 def check_database():
     try:
         return render_status(counts=get_counts())
@@ -52,6 +53,7 @@ def check_database():
 
 
 @bp.post("/loaddata")
+@admin_required
 def reset_database():
     connection = None
     try:

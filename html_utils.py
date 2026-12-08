@@ -1,8 +1,8 @@
-
 """Shared HTML helpers and store page layout."""
 
 from decimal import Decimal
 from html import escape
+from flask import session
 
 
 def escape_html(value):
@@ -17,6 +17,32 @@ def format_currency(value):
 
 
 def html_page(title, body):
+
+    # Account navigation
+    if session.get("authenticatedUser"):
+
+        name = escape_html(
+            session.get("firstName")
+            or session.get("authenticatedUser")
+        )
+
+        account_links = f"""
+            <a href="/customer">Hi, {name}</a>
+            <a href="/logout">Log out</a>
+        """
+
+    else:
+        account_links = """
+            <a href="/login">Log in</a>
+        """
+
+    admin_links = ""
+
+    if session.get("authenticatedUser") and session.get("isAdmin"):
+        admin_links = """
+            <a href="/admin">Admin</a>
+        """
+
     return f"""
     <!DOCTYPE html>
     <html lang="en">
@@ -26,130 +52,88 @@ def html_page(title, body):
         <meta name="viewport"
               content="width=device-width, initial-scale=1">
 
-        <title>{escape_html(title)}</title>
+        <title>{escape_html(title)} | Mustafa's Food Cart</title>
 
-        <style>
-            body {{
-                font-family: Arial, sans-serif;
-                margin: 0;
-                background: #f7f8fa;
-                color: #222;
-            }}
+        <link rel="stylesheet"
+              href="/static/css/homepage.css">
 
-            header {{
-                background: #234b36;
-                color: white;
-                padding: 20px 35px;
-            }}
-
-            header h1 {{
-                margin: 0 0 15px 0;
-                font-size: 25px;
-            }}
-
-            nav a {{
-                display: inline-block;
-                color: white;
-                text-decoration: none;
-                margin-right: 12px;
-                padding: 8px 12px;
-                border-radius: 5px;
-            }}
-
-            nav a:hover {{
-                background: #376b4e;
-            }}
-
-            main {{
-                max-width: 1100px;
-                margin: 30px auto;
-                padding: 25px;
-                background: white;
-                border-radius: 10px;
-                box-shadow: 0 2px 10px #00000010;
-            }}
-
-            table {{
-                border-collapse: collapse;
-                width: 100%;
-                margin: 15px 0;
-            }}
-
-            th, td {{
-                border: 1px solid #ddd;
-                padding: 12px;
-                text-align: left;
-            }}
-
-            th {{
-                background: #e7f0e9;
-            }}
-
-            tr:nth-child(even) {{
-                background: #f9faf9;
-            }}
-
-            input {{
-                padding: 7px;
-                margin: 4px;
-            }}
-
-            button, .button {{
-                display: inline-block;
-                background: #276a47;
-                color: white;
-                border: none;
-                padding: 9px 14px;
-                border-radius: 5px;
-                cursor: pointer;
-                text-decoration: none;
-                margin: 3px;
-            }}
-
-            button:hover, .button:hover {{
-                background: #17472e;
-            }}
-
-            .button.secondary {{
-                background: #667085;
-            }}
-
-            @media (max-width: 600px) {{
-                main {{
-                    margin: 10px;
-                    padding: 12px;
-                    overflow-x: auto;
-                }}
-            }}
-        </style>
+        <link rel="stylesheet"
+              href="/static/css/store.css">
     </head>
 
     <body>
-        <header>
-            <h1>Mustafa and lamia's Grocery</h1>
 
-            
-            <nav>
-            <a href="/">Home</a>
-            <a href="/listprod">Search Products</a>
-            <a href="/listorder">All Orders</a>
-            <a href="/showcart">Shopping Cart</a>
+        <div class="announcement-bar">
+            GOOD FOOD. SIMPLE SHOPPING.
+        </div>
 
-            <a href="/login">Login</a>
-            <a href="/customer">My Account</a>
-            <a href="/admin">Admin Report</a>
+        <header class="header">
+            <div class="wrap navbar">
 
-            <a href="/shipment-tests">Shipment Tests</a>
-            <a href="/logout">Logout</a>
-            </nav>
+                <a class="logo" href="/">
+                    mustafa's<span>food cart.</span>
+                </a>
 
+                <nav class="nav-links">
+                    <a href="/">Home</a>
+                    <a href="/listprod">Shop</a>
+                </nav>
+
+                <form class="search"
+                      action="/listprod"
+                      method="GET">
+
+                    <input name="productName"
+                           type="search"
+                           placeholder="Search groceries..."
+                           aria-label="Search products">
+
+                    <button type="submit" aria-label="Search">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="10.5" cy="10.5" r="6.5"/>
+                            <path d="m16 16 4 4"/>
+                        </svg>
+                    </button>
+
+                </form>
+
+                <nav class="nav-actions">
+
+                    {account_links}
+                    {admin_links}
+
+                    <a href="/showcart">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 4h2l2.5 11h10.7l2-8H6"/>
+                            <circle cx="9" cy="20" r="1"/>
+                            <circle cx="18" cy="20" r="1"/>
+                        </svg>
+                        Cart
+                    </a>
+
+                </nav>
+
+            </div>
         </header>
 
-        <main>
+        <main class="wrap store-content">
             {body}
         </main>
-    </body>
 
+        <footer class="footer">
+            <div class="wrap">
+                <span>
+                    Mustafa's Food Cart · Mustafa &amp; Lamia
+                </span>
+
+                <nav class="footer-links">
+                    <a href="/">Home</a>
+                    <a href="/listprod">Shop</a>
+                    {admin_links}
+                </nav>
+            </div>
+        </footer>
+
+    </body>
     </html>
     """
-

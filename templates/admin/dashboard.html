@@ -1,0 +1,26 @@
+{% extends 'admin/base.html' %}
+{% block title %}Sales overview{% endblock %}
+{% block content %}
+<section class="heading"><div><p class="eyebrow">THE BUSINESS SIDE OF GOOD FOOD</p><h1>Sales overview<span>.</span></h1><p>Keep an eye on your store's performance, all in one place.</p></div><span class="period">All recorded orders</span></section>
+{% macro money(amount) %}${{ '{:,.2f}'.format(amount or 0) }}{% endmacro %}
+<div class="metrics">
+  <article class="metric revenue"><div class="metric-top"><span>Total revenue</span><span class="metric-icon" aria-hidden="true">$</span></div><strong>{{ money(metrics.totalRevenue) }}</strong><small>Across all recorded orders</small></article>
+  <article class="metric"><div class="metric-top"><span>Total orders</span><span class="metric-icon" aria-hidden="true">↗</span></div><strong>{{ metrics.totalOrders }}</strong><small>Orders recorded</small></article>
+  <article class="metric"><div class="metric-top"><span>Average order value</span><span class="metric-icon" aria-hidden="true">≈</span></div><strong>{{ money(metrics.averageOrder) }}</strong><small>Revenue per order</small></article>
+  <article class="metric"><div class="metric-top"><span>Purchasing customers</span><span class="metric-icon" aria-hidden="true">◎</span></div><strong>{{ metrics.totalCustomers }}</strong><small>Unique customers with orders</small></article>
+</div>
+<div class="panels">
+  <section class="panel sales"><p class="eyebrow">01 / REVENUE</p><h2>Daily sales</h2><p class="muted">Revenue by recorded order date.</p>
+    {% set max_sales = sales|map(attribute='dailyTotal')|map('float')|max if sales else 0 %}
+    {% for row in sales %}
+      <div class="bar-row"><div class="bar-label"><span>{{ row.salesDate }}</span><strong>{{ money(row.dailyTotal) }}</strong></div><div class="track" aria-hidden="true"><div class="bar" style="width: {{ [0, [100, (row.dailyTotal|float / max_sales * 100 if max_sales > 0 else 0)]|min]|max }}%"></div></div></div>
+    {% else %}<p class="empty">No sales recorded yet.</p>{% endfor %}
+  </section>
+  <section class="panel best"><p class="eyebrow">02 / PRODUCTS</p><h2>Best sellers</h2><p class="muted">Top five products by units sold.</p>
+    {% set max_units = top_products|map(attribute='unitsSold')|map('int')|max if top_products else 0 %}
+    {% for row in top_products %}<div class="bar-row"><div class="bar-label"><span><span class="rank">{{ '%02d'|format(loop.index) }}</span>{{ row.productName }}</span><strong>{{ row.unitsSold or 0 }} units</strong></div><div class="track" aria-hidden="true"><div class="bar olive" style="width: {{ [0,[100,(row.unitsSold|int / max_units * 100 if max_units > 0 else 0)]|min]|max }}%"></div></div></div>
+    {% else %}<p class="empty">No product sales recorded yet.</p>{% endfor %}
+  </section>
+</div>
+<section class="panel report"><div class="report-heading"><div><p class="eyebrow">03 / SALES RECORDS</p><h2>Daily sales report</h2><p class="muted">The underlying totals used in the daily sales chart.</p></div><span class="period">{{ sales|length }} recorded dates</span></div><div class="table-wrap"><table><thead><tr><th scope="col">Order date</th><th scope="col">Total revenue</th></tr></thead><tbody>{% for row in sales %}<tr><td>{{ row.salesDate }}</td><td>{{ money(row.dailyTotal) }}</td></tr>{% else %}<tr><td colspan="2">No sales recorded yet.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

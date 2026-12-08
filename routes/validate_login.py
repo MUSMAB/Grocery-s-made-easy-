@@ -1,5 +1,4 @@
-
-"""COSC 304 Lab 8: Validate customer login."""
+"""Validate customer login."""
 
 from flask import (
     Blueprint,
@@ -21,8 +20,15 @@ def validate_login():
     username = request.form.get("username", "").strip()
     password = request.form.get("password", "")
 
-    valid_login = False
     connection = None
+    user = None
+
+    # Remove previous authentication information
+    session.pop("authenticatedUser", None)
+    session.pop("customerId", None)
+    session.pop("firstName", None)
+    session.pop("lastName", None)
+    session.pop("isAdmin", None)
 
     if username and password:
 
@@ -30,53 +36,44 @@ def validate_login():
             connection = get_connection()
             cursor = connection.cursor()
 
-            # Parameterized SQL query
-            # The ? placeholders prevent SQL injection.
             cursor.execute("""
-                SELECT customerId
+             SELECT customerId, firstName, lastName, isAdmin
                 FROM customer
                 WHERE userid = ?
-                  AND password = ?
+                AND password = ?
             """, username, password)
 
             user = cursor.fetchone()
-
-            # Successful login only when the user exists
-            if user is not None:
-                valid_login = True
 
         except Exception:
             current_app.logger.exception(
                 "Unable to validate customer login"
             )
 
-            session.pop("authenticatedUser", None)
             session["loginMessage"] = (
                 "Unable to validate login right now."
             )
 
-            return redirect(
-                url_for("login.login_page")
-            )
+            return redirect(url_for("login.login_page"))
 
         finally:
             if connection is not None:
                 connection.close()
 
-    if valid_login:
+    # Successful login
+    if user is not None:
 
-        # Store the authenticated username in session
         session["authenticatedUser"] = username
-
+        session["customerId"] = user[0]
+        session["firstName"] = user[1]
+        session["lastName"] = user[2]
+        session["isAdmin"] = bool(user[3])
         session.pop("loginMessage", None)
+       
 
         return redirect(url_for("index"))
 
     # Unsuccessful login
-    session.pop("authenticatedUser", None)
-
-    session["loginMessage"] = (
-        "Invalid user ID or password."
-    )
+    session["loginMessage"] = "Invalid user ID or password."
 
     return redirect(url_for("login.login_page"))
