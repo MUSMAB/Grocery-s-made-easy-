@@ -1,5 +1,6 @@
 
-"""COSC 304 Lab 8: Customer information page."""
+
+"""COSC 304 Lab 8 and Lab 10: Customer information page."""
 
 from flask import Blueprint, session, current_app
 
@@ -122,10 +123,19 @@ def customer_information():
 
         <p>
             <a class="button secondary"
-               href="/listprod">Continue Shopping</a>
+               href="/listprod">
+                Continue Shopping
+            </a>
+
+            <a class="button"
+               href="/edit-account">
+                Edit My Account
+            </a>
 
             <a class="button secondary"
-               href="/logout">Logout</a>
+               href="/logout">
+                Logout
+            </a>
         </p>
         """
 
