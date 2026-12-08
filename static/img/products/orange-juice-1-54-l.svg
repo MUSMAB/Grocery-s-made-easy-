@@ -1,0 +1,63 @@
+
+    <svg xmlns="http://www.w3.org/2000/svg"
+         width="600"
+         height="420"
+         viewBox="0 0 600 420">
+
+        <rect
+            width="600"
+            height="420"
+            fill="#E1F1F2"
+        />
+
+        <circle
+            cx="300"
+            cy="150"
+            r="102"
+            fill="#39888F"
+            opacity="0.13"
+        />
+
+        <circle
+            cx="300"
+            cy="150"
+            r="69"
+            fill="#39888F"
+            opacity="0.22"
+        />
+
+        <circle
+            cx="300"
+            cy="150"
+            r="36"
+            fill="#39888F"
+            opacity="0.42"
+        />
+
+        <text
+            x="300"
+            y="48"
+            text-anchor="middle"
+            font-family="Arial, sans-serif"
+            font-size="18"
+            font-weight="700"
+            fill="#39888F">
+            MUSTAFA'S FOOD CART
+        </text>
+
+        <g font-family="Arial, sans-serif">
+            <text x="300" y="285" text-anchor="middle" font-size="28" font-weight="700" fill="#39888F">Orange Juice 1.54 L</text>
+        </g>
+
+        <text
+            x="300"
+            y="383"
+            text-anchor="middle"
+            font-family="Arial, sans-serif"
+            font-size="18"
+            fill="#39888F">
+            BEVERAGES
+        </text>
+
+    </svg>
+    

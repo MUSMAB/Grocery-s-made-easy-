@@ -7,6 +7,10 @@ from flask import Blueprint, current_app, request, url_for
 
 from db import get_connection
 from html_utils import escape_html, format_currency, html_page
+from scripts.seed_custom_catalog import PRODUCTS
+
+# Only show our custom grocery catalog to shoppers.
+CUSTOM_PRODUCT_NAMES = {product[1] for product in PRODUCTS}
 
 bp = Blueprint("listprod", __name__)
 
@@ -210,6 +214,13 @@ def list_products():
 
         cursor.execute(query, *params)
         products = cursor.fetchall()
+
+        # Hide original Lab 7 sample products from the storefront.
+        products = [
+        product
+        for product in products
+        if product.productName in CUSTOM_PRODUCT_NAMES
+        ]
 
         html = form
 
