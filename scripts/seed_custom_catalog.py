@@ -193,7 +193,10 @@ def make_artwork(category, name):
         parents=True,
         exist_ok=True
     )
+    png_filename = slugify(name) + ".png"
 
+    if (folder / png_filename).exists():
+        return f"img/products/{png_filename}"
     background, accent = CATEGORY_COLORS[category]
 
     words = name.split()
@@ -316,7 +319,7 @@ def has_identity(cursor, table, column):
             'IsIdentity'
         )
         """,
-        f"dbo.{table}",
+        f"{table}",
         column,
     )
 
@@ -333,7 +336,7 @@ def next_id(cursor, table, column):
     cursor.execute(
         f"""
         SELECT ISNULL(MAX({column}), 0) + 1
-        FROM dbo.{table} WITH (TABLOCKX, HOLDLOCK)
+        FROM {table} WITH (TABLOCKX, HOLDLOCK)
         """
     )
 

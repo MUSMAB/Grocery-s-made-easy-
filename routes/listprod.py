@@ -204,6 +204,7 @@ def list_products():
                 p.productId,
                 p.productName,
                 p.productPrice,
+                p.productImageURL,
                 c.categoryName
             FROM product AS p
             LEFT JOIN category AS c
@@ -231,6 +232,7 @@ def list_products():
             <thead>
                 <tr>
                     <th>Product ID</th>
+                    <th>Image</th>
                     <th>Product Name</th>
                     <th>Category</th>
                     <th>Price</th>
@@ -253,11 +255,21 @@ def list_products():
                 name=product.productName,
                 price=product.productPrice
             )
+            image_url = str(product.productImageURL or "").strip()
 
+            if image_url.startswith("img/"):
+                image_url = url_for("static", filename=image_url)
+
+            image_html = (
+                f'<img src="{escape_html(image_url)}" '
+                f'alt="{escape_html(product.productName)}" '
+                'style="width:100px; height:100px; object-fit:contain; border-radius:8px;">'
+                if image_url else "No image"
+            )
             html += f"""
             <tr>
                 <td>{product.productId}</td>
-
+                <td>{image_html}</td>
                 <td>
                     <a href="{escape_html(detail_url)}">
                         {escape_html(product.productName)}
