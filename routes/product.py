@@ -154,6 +154,22 @@ def product_details():
         </p>
         """
 
+
+        # LAB 10: Link to product reviews
+        reviews_url = url_for(
+            "reviews.product_reviews",
+            productId=product.productId
+        )
+
+        html += f"""
+        <p>
+            <a class="button secondary"
+               href="{escape_html(reviews_url)}">
+                View Reviews &amp; Ratings
+            </a>
+        </p>
+        """
+
         return html_page(
             "Product Details",
             html

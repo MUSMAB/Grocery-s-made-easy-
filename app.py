@@ -1,4 +1,5 @@
-
+from routes.customer_features import bp as customer_features_bp
+from routes.reviews import bp as reviews_bp
 """COSC 304 Lab 7 and Lab 8 Grocery Store."""
 
 import os
@@ -145,6 +146,8 @@ app.register_blueprint(admin_products_bp)
 app.register_blueprint(admin_inventory_bp)
 # Customer information (5 marks)
 app.register_blueprint(customer_bp)
+app.register_blueprint(customer_features_bp)
+app.register_blueprint(reviews_bp)
 
 # Shipment transactions (5 marks)
 app.register_blueprint(ship_bp)
